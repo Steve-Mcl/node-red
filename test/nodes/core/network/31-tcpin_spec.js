@@ -112,7 +112,7 @@ describe('TCP in Node', function() {
     it('should recv data (Stream/Buffer)', function(done) {
         var flow = [{id:"n1", type:"tcp in", server:"server", host:"localhost", port:port, datamode:"stream", datatype:"buffer", newline:"", topic:"", base64:false, wires:[["n2"]] },
                     {id:"n2", type:"helper"}];
-        testTCP0(flow, ["foo"], [Buffer("foo")], done);
+        testTCP0(flow, ["foo"], [Buffer.from("foo")], done);
     });
 
     it('should recv data (Stream/String/Delimiter:\\n)', function(done) {
@@ -142,13 +142,13 @@ describe('TCP in Node', function() {
     it('should recv data (Stream/Base64)', function(done) {
         var flow = [{id:"n1", type:"tcp in", server:"server", host:"localhost", port:port, datamode:"stream", datatype:"base64", newline:"", topic:"", base64:false, wires:[["n2"]] },
                     {id:"n2", type:"helper"}];
-        testTCP0(flow, ["foo"], [Buffer("foo").toString('base64')], done);
+        testTCP0(flow, ["foo"], [Buffer.from("foo").toString('base64')], done);
     });
 
     it('should recv data (Single/Buffer)', function(done) {
         var flow = [{id:"n1", type:"tcp in", server:"server", host:"localhost", port:port, datamode:"single", datatype:"buffer", newline:"", topic:"", base64:false, wires:[["n2"]] },
                     {id:"n2", type:"helper"}];
-        testTCP0(flow, ["foo"], [Buffer("foo")], done);
+        testTCP0(flow, ["foo"], [Buffer.from("foo")], done);
     });
 
     it('should recv data (Single/String)', function(done) {
@@ -160,13 +160,13 @@ describe('TCP in Node', function() {
     it('should recv data (Stream/Base64)', function(done) {
         var flow = [{id:"n1", type:"tcp in", server:"server", host:"localhost", port:port, datamode:"single", datatype:"base64", newline:"", topic:"", base64:false, wires:[["n2"]] },
                     {id:"n2", type:"helper"}];
-        testTCP0(flow, ["foo"], [Buffer("foo").toString('base64')], done);
+        testTCP0(flow, ["foo"], [Buffer.from("foo").toString('base64')], done);
     });
 
     it('should recv multiple data (Stream/Buffer)', function(done) {
         var flow = [{id:"n1", type:"tcp in", server:"server", host:"localhost", port:port, datamode:"stream", datatype:"buffer", newline:"", topic:"", base64:false, wires:[["n2"]] },
                     {id:"n2", type:"helper"}];
-        testTCP0(flow, ["foo", "bar"], [Buffer("foo"), Buffer("bar")], done);
+        testTCP0(flow, ["foo", "bar"], [Buffer.from("foo"), Buffer.from("bar")], done);
     });
 
     it('should recv multiple data (Stream/String/Delimiter:\\n)', function(done) {
@@ -186,7 +186,7 @@ describe('TCP in Node', function() {
                     {id:"n2", type:"helper"}];
         var wdata = ["foo", "bar"];
         var rdata = wdata.map(function(x) {
-            return Buffer(x).toString('base64');
+            return Buffer.from(x).toString('base64');
         });
         testTCP0(flow,  wdata, rdata, done);
     });
@@ -194,7 +194,7 @@ describe('TCP in Node', function() {
     it('should connect & recv data (Stream/Buffer)', function(done) {
         var flow = [{id:"n1", type:"tcp in", server:"client", host:"localhost", port:server_port, datamode:"stream", datatype:"buffer", newline:"", topic:"", base64:false, wires:[["n2"]] },
                     {id:"n2", type:"helper"}];
-        testTCP1(flow, ["foo"], [Buffer("foo")], done);
+        testTCP1(flow, ["foo"], [Buffer.from("foo")], done);
     });
 
     it('should connect & recv data (Stream/String/Delimiter:\\n)', function(done) {
@@ -212,13 +212,13 @@ describe('TCP in Node', function() {
     it('should connect & recv data (Stream/Base64)', function(done) {
         var flow = [{id:"n1", type:"tcp in", server:"client", host:"localhost", port:server_port, datamode:"stream", datatype:"base64", newline:"", topic:"", base64:false, wires:[["n2"]] },
                     {id:"n2", type:"helper"}];
-        testTCP1(flow, ["foo"], [Buffer("foo").toString('base64')], done);
+        testTCP1(flow, ["foo"], [Buffer.from("foo").toString('base64')], done);
     });
 
     it('should connect & recv data (Single/Buffer)', function(done) {
         var flow = [{id:"n1", type:"tcp in", server:"client", host:"localhost", port:server_port, datamode:"single", datatype:"buffer", newline:"", topic:"", base64:false, wires:[["n2"]] },
                     {id:"n2", type:"helper"}];
-        testTCP1(flow, ["foo"], [Buffer("foo")], done);
+        testTCP1(flow, ["foo"], [Buffer.from("foo")], done);
     });
 
     it('should connect & recv data (Single/String)', function(done) {
@@ -230,7 +230,7 @@ describe('TCP in Node', function() {
     it('should connect & recv data (Stream/Base64)', function(done) {
         var flow = [{id:"n1", type:"tcp in", server:"client", host:"localhost", port:server_port, datamode:"single", datatype:"base64", newline:"", topic:"", base64:false, wires:[["n2"]] },
                     {id:"n2", type:"helper"}];
-        testTCP1(flow, ["foo"], [Buffer("foo").toString('base64')], done);
+        testTCP1(flow, ["foo"], [Buffer.from("foo").toString('base64')], done);
     });
 
 });
